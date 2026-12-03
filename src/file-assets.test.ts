@@ -24,6 +24,7 @@ import { vol } from 'memfs';
 import path from 'path';
 import { Asset } from './downloader.ts';
 import fs from 'node:fs/promises';
+import * as tar from 'tar';
 import { toPosix } from './test-utils.ts';
 
 vitest.mock('node:fs', async () => {
@@ -63,6 +64,12 @@ describe('ArchiveFileAsset', () => {
 
             expect(result).toBe(targetDir);
             expect(subjectMock.copyTo).toHaveBeenCalledWith();
+            expect(tar.extract).toHaveBeenCalledWith({
+                cwd: targetDir,
+                strict: true,
+                file: archiveFile,
+                strip: 1,
+            });
 
             await asset.dispose();
             expect(fs.rm).not.toHaveBeenCalledWith(expect.any(String), { force: true, recursive: true });

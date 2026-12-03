@@ -15,8 +15,8 @@
  */
 
 import { vitest } from 'vitest';
-import type { TarOptionsWithAliases } from 'tar';
+import type { ExtractOptions, WithAliases } from 'tar';
 
 export const extract = vitest.fn<(
-    options: TarOptionsWithAliases,
+    options: WithAliases<ExtractOptions>,
 ) => Promise<void>>().mockResolvedValue(undefined);
