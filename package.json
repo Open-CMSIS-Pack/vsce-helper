@@ -78,5 +78,10 @@
     "gh-release-asset": "1.6.0",
     "url-asset": "15.9.1",
     "local-file-asset": "file:./node_modules/.bin"
+  },
+  "overrides": {
+    "readdir-glob": {
+      "minimatch": "^11.0.10"
+    }
   }
 }
