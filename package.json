@@ -66,7 +66,7 @@
     "@open-cmsis-pack/cmsis-common": "^0.2.0",
     "node-fetch": "^3.3.2",
     "octokit": "^5.0.3",
-    "tar": "^7.5.19",
+    "tar": "^8.0.2",
     "tempfile": "^6.0.1",
     "type-fest": "^6.0.3",
     "yargs": "^18.1.0"

@@ -194,7 +194,7 @@ export abstract class AbstractAsset implements Asset {
                 }
             } else if (['.gz', '.bz2', '.xz', '.tar', '.tgz', '.tbz2', '.txz'].includes(ext)) {
                 // Handle tar.gz, tar.bz2, tar.xz files
-                const tarOptions: Record<string, unknown> = {
+                const tarOptions: tar.WithAliases<tar.ExtractOptions> = {
                     cwd: dest,
                     strict: true,
                     file: archiveFile,
